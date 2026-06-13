@@ -1,3 +1,9 @@
+"""
+This program runs in Windows Terminal. I keep it and the earth_facts file in the windows Documents directory.
+To run it in the terminal you need to change to the Documents folder in the terminal "CD Documents" and return then type "python text_to_speechV3.py" and return to run the program.
+Just enter earth_facts in box 3 and the program will find it in the Documents Folder.
+"""
+
 import os
 import pathlib
 import subprocess
@@ -83,13 +89,13 @@ stop_btn.pack(pady=20, padx=20, fill="x")
 section_1 = ctk.CTkFrame(root)
 section_1.pack(pady=10, padx=20, fill="x")
 ctk.CTkLabel(section_1, text="Way 1: Embedded Text", font=("Arial", 14, "bold")).pack(pady=5)
-EMBEDDED_TEXT = "Welcome. This is a demonstration of text to speech where the text is embedded in the program code."
+EMBEDDED_TEXT = "Welcome. This is a demonstration by Peter of text to speech where the text is embedded in the program code."
 ctk.CTkButton(section_1, text="Play Embedded Text", command=lambda: speak_native(EMBEDDED_TEXT)).pack(pady=10)
 
 # Section 2: Keyboard Input
 section_2 = ctk.CTkFrame(root)
 section_2.pack(pady=10, padx=20, fill="x")
-ctk.CTkLabel(section_2, text="Way 2: Type your message into the Keyboard and hit enter.", font=("Arial", 14, "bold")).pack(pady=5)
+ctk.CTkLabel(section_2, text="Way 2: Type your message on the Keyboard and hit enter.", font=("Arial", 14, "bold")).pack(pady=5)
 user_entry = ctk.CTkEntry(section_2, width=500, placeholder_text="Type text here and press 'Enter'...")
 user_entry.pack(pady=10, padx=20)
 user_entry.bind("<Return>", lambda e: speak_native(user_entry.get().strip()))
